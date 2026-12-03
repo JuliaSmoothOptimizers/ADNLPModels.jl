@@ -31,7 +31,7 @@ jobs:
             arch: x64
             allow_failure: true
           - version: 'pre'
-            os: macos-latest
+            os: macos-26-intel
             arch: x64
             allow_failure: true
           - version: 'pre'
