@@ -129,6 +129,14 @@ nvar, ncon = 3, 2
 nls = ADNLSModel!(F!, x0, nequ, c!, zeros(ncon), zeros(ncon))
 ```
 """
+function ADNLSModel(F, x0)
+  throw(
+    ArgumentError(
+      "the length of the residual function F, i.e. `nequ`, is missing: use `ADNLSModel(F, x0, nequ)` with `nequ = length(F(x0))`",
+    ),
+  )
+end
+
 function ADNLSModel(F, x0::S, nequ::Integer; kwargs...) where {S}
   function F!(output, x)
     Fx = F(x)

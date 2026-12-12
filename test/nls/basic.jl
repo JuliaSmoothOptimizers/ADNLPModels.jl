@@ -20,6 +20,13 @@ function autodiff_nls_test(name; kwargs...)
     nlp = ADNLSModel(F, x0, 3, c, lcon, ucon, y0 = y0; kwargs...)
     nlp = ADNLSModel(F, x0, 3, lvar, uvar, c, lcon, ucon; kwargs...)
     nlp = ADNLSModel(F, x0, 3, lvar, uvar, c, lcon, ucon, y0 = y0; kwargs...)
+    @test_throws ArgumentError ADNLSModel(F, x0)
+    err = try
+      ADNLSModel(F, x0)
+    catch e
+      e
+    end
+    @test occursin("nequ", sprint(showerror, err))
     @test_throws DimensionError ADNLSModel(F, x0, 3, badlvar, uvar; kwargs...)
     @test_throws DimensionError ADNLSModel(F, x0, 3, lvar, baduvar; kwargs...)
     @test_throws DimensionError ADNLSModel(F, x0, 3, c, badlcon, ucon; kwargs...)
